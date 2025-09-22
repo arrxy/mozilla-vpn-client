@@ -32,10 +32,20 @@ target_sources(libSocks5proxy PRIVATE
 
 # MASQUE support is experimental for now, disable it in release builds.
 target_compile_definitions(libSocks5proxy PRIVATE $<$<CONFIG:Debug>:PROXY_MASQUE_ENABLED=1>)
+
+# target_sources(libSocks5proxy PRIVATE
+#     $<$<CONFIG:Debug>:masqueconnection.cpp>
+#     $<$<CONFIG:Debug>:masqueconnection.h>
+# )
+
+# Always include the MASQUE sources
 target_sources(libSocks5proxy PRIVATE
-    $<$<CONFIG:Debug>:masqueconnection.cpp>
-    $<$<CONFIG:Debug>:masqueconnection.h>
+    masqueconnection.cpp
+    masqueconnection.h
 )
+
+# Enable MASQUE only in Debug builds
+target_compile_definitions(libSocks5proxy PRIVATE $<$<CONFIG:Debug>:PROXY_MASQUE_ENABLED=1>)
 
 if(WIN32)
     target_sources(libSocks5proxy PRIVATE 
